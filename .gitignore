@@ -1,6 +1,7 @@
-tags
-test.sh
-.luarc.json
-nvim
-
-spell/
+/plugin/
+/autoload/
+/.venv
+/session/
+/swap/
+/undo/
+/shada
