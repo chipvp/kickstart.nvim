@@ -104,6 +104,30 @@ map('v', 'p', '"_dP', opts)
 -- Replace word under cursor
 map('n', '<leader>j', '*``cgn', opts)
 
+-- Explicitly yank to system clipboard (highlighted and entire row)
+map({ 'n', 'v' }, '<leader>y', [["+y]])
+map('n', '<leader>Y', [["+Y]])
+
+-- Triple-click to copy a line of text to unnamed buffer
+map('', '<3-LeftMouse>', '"*Y', opts)
+
+-- Execute Lua commands in a file, line, or visual block
+map('n', '<leader><leader>x', '<cmd>source %<CR>')
+map('n', '<leader>x', ':.lua<CR>')
+map('v', '<leader>x', ':lua<CR>')
+
+-- Toggle comments (normal mode)
+map('n', '<M-c>', function()
+  require('Comment.api').toggle.linewise.current()
+end, { desc = 'Toggle comment', noremap = true, silent = true })
+
+-- Toggle comments (insert mode)
+map('i', '<M-c>', function()
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<Esc>', true, false, true), 'n', false)
+  require('Comment.api').toggle.linewise.current()
+  vim.api.nvim_feedkeys('A', 'n', false)
+end, { desc = 'Toggle comment', noremap = true, silent = true })
+
 -- Toggle diagnostics
 local diagnostics_active = true
 
