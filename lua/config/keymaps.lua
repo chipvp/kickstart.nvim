@@ -66,12 +66,7 @@ map('n', '<leader>h', '<C-w>s', opts) -- split window horizontally
 map('n', '<leader>se', '<C-w>=', opts) -- make split windows equal width & height
 map('n', '<leader>xs', ':close<CR>', opts) -- close current split window
 
--- Keybinds to make split navigation easier.
---  Use CTRL+<hjkl> to switch between windows
-map('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-map('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-map('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-map('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
+-- CTRL+<hjkl> split/tmux navigation comes from lua/plugins/tmux-navigator.lua
 
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
 -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
